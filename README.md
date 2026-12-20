@@ -21,16 +21,16 @@ Using general-purpose AI chat to prepare for a 3–12 month exam almost always b
 
 ```mermaid
 flowchart LR
-    S[New Session Cold Start] --> R1[1. Minimal Read: status_summary <= 50 lines + Active Error Queue]
-    R1 --> G{Overdue >= 48h Reviews?}
-    G -- Yes --> REV[2. Spaced-Repetition Gate: 2-3 Due Drills First]
-    G -- No --> PRE[3. Pre-Drill Bilingual Map & Trap Terms]
+    S["New Session Cold Start"] --> R1["1. Minimal Read: status_summary <= 50 lines + Active Queue"]
+    R1 --> G{"Overdue >= 48h Reviews?"}
+    G -->|"Yes"| REV["2. Spaced-Repetition Gate: 2-3 Due Drills First"]
+    G -->|"No"| PRE["3. Pre-Drill Bilingual Map & Trap Terms"]
     REV --> PRE
-    PRE --> GR[4. Strict 3-Column Grading + 4-Way Root Cause]
-    GR --> WT[5. Immediate Write-Through + Single-Line Data Receipt]
-    WT --> ROT{Turns >= 15-20 or Images >= 8-10?}
-    ROT -- Yes --> NEW[Flush State & Prompt Clean Session Rotation]
-    ROT -- No --> PRE
+    PRE --> GR["4. Strict 3-Column Grading + 4-Way Root Cause"]
+    GR --> WT["5. Immediate Write-Through + Single-Line Receipt"]
+    WT --> ROT{"Turns >= 15-20 or Images >= 8-10?"}
+    ROT -->|"Yes"| NEW["Flush State & Prompt Clean Session Rotation"]
+    ROT -->|"No"| PRE
 ```
 
 | Mechanism | Engineering Purpose |
@@ -38,7 +38,7 @@ flowchart LR
 | **1. Minimal Cold-Start Read (`≤ 50 lines`)** | Daily sessions load ONLY `status_summary.md` (strictly capped at 50 lines) + the current subject's Active Error Queue. Macro roadmaps are touched ONLY on weekly checkpoints. |
 | **2. 48-Hour Spaced-Repetition Gate** | Every new session checks `due_date <= today`; overdue misses trigger a 3–5 minute recall quiz before unlocking new modules. |
 | **3. Four-Way Error Taxonomy + Mastery Loop** | Every miss is tagged `Language / Misread / Concept / Calculation`. Mastery (`🟢`) requires passing a variant follow-up + 2-sentence plain-language teach-back; otherwise stays `🟡` for 48h re-test. |
-| **4. Immediate Write-Through + Context Rotation** | Disk state updates in the *same turn* after each batch with a single-line verification receipt (`[Saved: Module X 8/10 | +2 errors | Next review YYYY-MM-DD]`), plus proactive session rotation at 15–20 turns or 8–10 screenshots. |
+| **4. Immediate Write-Through + Context Rotation** | Disk state updates in the *same turn* after each batch with a single-line verification receipt (`[Saved: Module X 8/10 · +2 errors · Next review YYYY-MM-DD]`), plus proactive session rotation at 15–20 turns or 8–10 screenshots. |
 
 ---
 
